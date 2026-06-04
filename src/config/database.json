@@ -1,0 +1,24 @@
+{
+    "development": {
+        "username": "amandagolubics",
+        "password": "756311071785882",
+        "database": "taxgenie",
+        "host": "localhost",
+        "dialect": "postgres",
+        "port": 5436
+    },
+    "test": {
+        "username": "amandagolubics",
+        "password": "root",
+        "database": "taxgenie",
+        "host": "localhost",
+        "dialect": "postgres"
+    },
+    "production": {
+        "username": "amandagolubics",
+        "password": "root",
+        "database": "taxgenie",
+        "host": "localhost",
+        "dialect": "postgres"
+    }
+}
