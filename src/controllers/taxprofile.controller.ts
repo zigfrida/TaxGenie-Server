@@ -48,3 +48,14 @@ export const verifySecurityAnswer = async (req: Request, res: Response) => {
         console.log(error);
     }
 };
+
+export const getAccountTaxInfo = async (req: Request, res: Response) => {
+    console.log("Get specific person tax info");
+    try {
+        const { id } = req.body;
+        const tax_info = await TaxProfileService.GetAccountTaxInfo(id);
+        return res.status(200).json(tax_info);
+    } catch (error) {
+        console.log(error);
+    }
+};

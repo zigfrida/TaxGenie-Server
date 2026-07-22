@@ -20,6 +20,10 @@ export const GetSecurityCheck = async (
     });
 };
 
+export const GetAccountTaxInfo = async (id: string) => {
+    return await TaxProfile.findByPk(id);
+};
+
 export const verifyAnswer = async (
     id: string,
     questionNumber: number,

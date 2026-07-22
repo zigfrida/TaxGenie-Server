@@ -1,13 +1,17 @@
+import "dotenv/config";
 import express, { Express } from "express";
 import { sequelize } from "./sequelize";
 import taxProfileRoutes from "./routes/taxprofile.route";
+import assistantRoutes from "./routes/vapi.routes";
+import authRoutes from "./routes/auth.route";
 import cors from "cors";
+import { corsOptions } from "./config/corsOptions";
 import bodyParser from "body-parser";
 
 const app: Express = express();
 const port = 3000;
 
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
@@ -25,15 +29,6 @@ sequelize
         console.error("Unable to connect to the database:", err);
     });
 
-// export const db = async () => {
-//     try {
-//         await sequelize.sync({ force: true });
-//         console.log("Connection has been established successfully.");
-//     } catch (err) {
-//         console.error("Unable to connect to the database:", err);
-//     }
-// };
-
-// db();
-
+app.use("/oauth", authRoutes);
 app.use("/taxprofile", taxProfileRoutes);
+app.use("/assistant", assistantRoutes);
